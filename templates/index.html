@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘文 - 个人简历</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #2c3e50;
+    --text-secondary: #5a6c7d; --primary: #1a73e8; --primary-light: #e8f0fe;
+    --accent: #e8870a; --border: #e0e4e8;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06); --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 16px; --radius-sm: 8px; --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+    --green: #16a34a; --red: #dc2626;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --card: #1e293b; --text: #e2e8f0;
+    --text-secondary: #94a3b8; --primary: #3b82f6; --primary-light: #1e3a5f;
+    --accent: #f59e0b; --border: #334155;
+    --shadow: 0 2px 16px rgba(0,0,0,0.3); --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* ── nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px); padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  nav .logo { font-weight: 700; font-size: 1.15rem; color: var(--primary); }
+  nav .nav-links { display: flex; gap: 4px; }
+  nav .nav-links button, nav .nav-links a {
+    background: none; border: none; color: var(--text-secondary); text-decoration: none;
+    padding: 8px 16px; border-radius: var(--radius-sm); cursor: pointer;
+    font-size: 0.9rem; transition: all var(--transition);
+  }
+  nav .nav-links button:hover, nav .nav-links button.active,
+  nav .nav-links a:hover { background: var(--primary-light); color: var(--primary); }
+  nav .actions { display: flex; gap: 8px; align-items: center; }
+  nav .theme-toggle {
+    background: var(--bg); border: 1px solid var(--border);
+    width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  nav .theme-toggle:hover { border-color: var(--primary); }
+
+  /* ── hero ── */
+  .hero {
+    margin-top: 56px; padding: 48px 24px 32px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+    border-radius: 50%; z-index: -1;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateX(-50%) scale(1.15); opacity: 0.9; }
+  }
+  .hero .avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem; color: #fff; font-weight: 700;
+    margin: 0 auto 20px; box-shadow: 0 8px 28px rgba(26,115,232,0.25);
+  }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: 0.02em; }
+  .hero .subtitle { color: var(--text-secondary); margin: 6px 0 16px; font-size: 1rem; }
+  .hero .tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .tag {
+    background: var(--primary-light); color: var(--primary);
+    padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+  }
+
+  /* ── main ── */
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px 60px; }
+  section { margin-bottom: 40px; scroll-margin-top: 72px; }
+  .section-title {
+    font-size: 1.35rem; font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::before {
+    content: ''; width: 4px; height: 24px; background: var(--primary); border-radius: 2px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow);
+    transition: all var(--transition);
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* ── stats ── */
+  .stat-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .stat-item {
+    flex: 1; min-width: 140px; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; text-align: center;
+    box-shadow: var(--shadow); transition: all var(--transition); cursor: default;
+  }
+  .stat-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .stat-item .num {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-item .lbl { color: var(--text-secondary); font-size: 0.88rem; margin-top: 2px; }
+
+  /* ── timeline ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 10px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--border); border-radius: 1px;
+  }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -22px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--primary); border: 2px solid var(--card);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+  .tl-date { font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 2px; }
+  .tl-title { font-weight: 700; }
+  .tl-org { color: var(--text-secondary); font-size: 0.9rem; }
+  .tl-item ul { margin: 8px 0 0 18px; color: var(--text-secondary); font-size: 0.9rem; }
+  .tl-item ul li { margin-bottom: 4px; }
+
+  /* ── skills ── */
+  .skill-group h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; color: var(--primary); }
+  .skill-bar { margin-bottom: 12px; }
+  .skill-bar .info { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.88rem; }
+  .skill-bar .track { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+  .skill-bar .fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--primary), #6366f1);
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── course cloud ── */
+  .course-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .course-tag {
+    background: var(--bg); color: var(--text-secondary);
+    padding: 4px 12px; border-radius: 14px; font-size: 0.82rem;
+    border: 1px solid var(--border); cursor: default; transition: all var(--transition);
+  }
+  .course-tag.highlight { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+  /* ── contact row ── */
+  .contact-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .contact-item {
+    flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; background: var(--bg); border-radius: var(--radius-sm);
+    transition: all var(--transition); cursor: default;
+  }
+  .contact-item:hover { background: var(--primary-light); }
+  .contact-item .icon { font-size: 1.4rem; }
+
+  /* ── message board ── */
+  .msg-list { margin-bottom: 24px; }
+  .msg-item {
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .msg-item .msg-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .msg-item .msg-name { font-weight: 600; color: var(--primary); }
+  .msg-item .msg-time { font-size: 0.8rem; color: var(--text-secondary); }
+  .msg-item .msg-content { color: var(--text-secondary); font-size: 0.92rem; white-space: pre-wrap; word-break: break-word; }
+  .msg-empty { text-align: center; color: var(--text-secondary); padding: 32px 0; }
+  .pagination { display: flex; gap: 8px; justify-content: center; align-items: center; }
+  .pagination button {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 14px; border-radius: var(--radius-sm); cursor: pointer;
+    transition: all var(--transition); font-size: 0.88rem;
+  }
+  .pagination button:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .pagination .page-info { font-size: 0.88rem; color: var(--text-secondary); }
+
+  /* ── forms ── */
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 0.9rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); font-size: 0.92rem; background: var(--bg);
+    color: var(--text); transition: border-color var(--transition); outline: none;
+    font-family: inherit;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn {
+    background: var(--primary); color: #fff; border: none;
+    padding: 10px 28px; border-radius: var(--radius-sm); font-size: 0.95rem;
+    cursor: pointer; transition: all var(--transition); font-weight: 500;
+  }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    padding: 12px 28px; border-radius: 28px; font-size: 0.9rem; font-weight: 500;
+    z-index: 9999; animation: slideUp 0.35s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateX(-50%) translateY(20px); } }
+  .toast.success { background: #16a34a; color: #fff; }
+  .toast.error { background: #dc2626; color: #fff; }
+
+  /* ── footer ── */
+  footer { text-align: center; color: var(--text-secondary); font-size: 0.82rem; padding: 24px; border-top: 1px solid var(--border); }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  /* ── responsive ── */
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    nav .nav-links button, nav .nav-links a { padding: 6px 10px; font-size: 0.78rem; }
+    .hero h1 { font-size: 1.6rem; }
+    .stat-row { flex-direction: column; }
+    .contact-row { flex-direction: column; }
+  }
+
+  @media print {
+    nav, .hero::before, .theme-toggle, footer,
+    #messages-section, #contact-section, .form-group, .btn { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .hero { margin-top: 0; padding: 16px 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    section { margin-bottom: 16px; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">LW</div>
+  <div class="nav-links">
+    <button onclick="scrollToSection('education')" data-nav>教育背景</button>
+    <button onclick="scrollToSection('campus')" data-nav>校园经历</button>
+    <button onclick="scrollToSection('internship')" data-nav>实习经历</button>
+    <button onclick="scrollToSection('skills')" data-nav>个人技能</button>
+    <button onclick="scrollToSection('messages-section')" data-nav>留言板</button>
+    <button onclick="scrollToSection('contact-section')" data-nav>联系我</button>
+  </div>
+  <div class="actions">
+    <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色主题">🌓</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="avatar">刘</div>
+  <h1>刘文</h1>
+  <p class="subtitle">长沙理工大学 · 工程管理 · 2027届本科</p>
+  <div class="tags">
+    <span class="tag">GPA 3.74/4.0</span>
+    <span class="tag">专业排名 2/91</span>
+    <span class="tag">可海外长期派驻</span>
+    <span class="tag">中共预备党员</span>
+  </div>
+</header>
+
+<main>
+  <!-- Stats -->
+  <section>
+    <div class="stat-row">
+      <div class="stat-item"><div class="num" data-count="32">0</div><div class="lbl">满绩点课程</div></div>
+      <div class="stat-item"><div class="num" data-count="20">0</div><div class="lbl">国省校级奖项</div></div>
+      <div class="stat-item"><div class="num" data-count="3.74">0</div><div class="lbl">GPA</div></div>
+      <div class="stat-item"><div class="num" data-count="2">0</div><div class="lbl">专业排名 / 91</div></div>
+      <div class="stat-item"><div class="num" data-count="100">0</div><div class="lbl">学社衔接率 %</div></div>
+      <div class="stat-item" id="pv-counter"><div class="num">0</div><div class="lbl">页面访问量</div></div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title">教育背景</h2>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:12px;">
+        <div>
+          <h3 style="font-size:1.1rem;">长沙理工大学 · 交通学院</h3>
+          <p style="color:var(--text-secondary);">工程管理专业 · 本科</p>
+        </div>
+        <span class="tag" style="white-space:nowrap;">2023.9 – 2027.6</span>
+      </div>
+      <div style="margin-top:20px;">
+        <h4 style="margin-bottom:10px;color:var(--primary);font-size:0.95rem;">获奖经历</h4>
+        <div class="course-cloud" style="margin-bottom:16px;">
+          <span class="course-tag highlight">十一届国际高校BIM毕业设计大赛 国家级三等奖</span>
+          <span class="course-tag highlight">全国"斯维尔杯" 国家级三等奖</span>
+          <span class="course-tag highlight">全国三维数字化创新设计大赛 省级一等奖</span>
+          <span class="course-tag highlight">校一等奖学金</span>
+          <span class="course-tag highlight">校三好学生</span>
+          <span class="course-tag highlight">校优秀团学干部</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:10px;color:var(--primary);font-size:0.95rem;">科研经历</h4>
+        <ul style="margin-left:18px;color:var(--text-secondary);font-size:0.9rem;">
+          <li>软件著作权：路面裂缝自动拼接生成系统 V1.0</li>
+          <li>在申发明专利：基于多模态融合的里程桩号定位方法、装置、设备及介质（第二发明人）</li>
+          <li>软件著作权 2 项（均为第一申请人）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section>
+    <h2 class="section-title">主修课程（部分满绩）</h2>
+    <div class="course-cloud" id="courseCloud"></div>
+  </section>
+
+  <!-- Campus -->
+  <section id="campus">
+    <h2 class="section-title">校园经历</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2024.6 – 至今</div>
+          <div class="tl-title">交通学院团委基建部 · 副部长</div>
+          <ul>
+            <li>负责全院推优入党体系建设，建立标准化工作台账，累计完成 200 余名积极分子的选拔与培养</li>
+            <li>牵头毕业生团员团组织关系转接工作，学社衔接率达 100%，居于学校前列</li>
+            <li>统筹 6 期院级主题团日活动，覆盖全院 60 个班级，活动参与率与完成率均达 100%</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2024.6 – 2025.6</div>
+          <div class="tl-title">工程管理协会宣传部 / "蜂巢团队" · 副部长 / 宣传负责人</div>
+          <ul>
+            <li>主导 4 场校级专业赛事的宣传与会务保障，负责视觉物料设计（宣传海报/PPT）与现场会务摄影</li>
+            <li>全面负责三下乡实践队对外宣传工作，打造团队品牌形象，实现省级媒体零的突破</li>
+            <li>产出 5 篇新闻报道，见稿于《新湖南》《湖南民生网》等主流媒体，全网累计浏览量超 6 万次</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section id="internship">
+    <h2 class="section-title">实习经历</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026.1 – 2026.3</div>
+          <div class="tl-title">中共韶山市纪律检查委员会 · 政务实习生</div>
+          <ul>
+            <li>严格按照纪检监察档案管理规范，独立完成 120 余份案件卷宗的分类、整理、编码与归档工作</li>
+            <li>协助开展案卷质量评查工作，对照官方评查标准，核查文书规范性、证据链完整性与办案程序合法性</li>
+            <li>全程参与涉密文件与案件材料的交接、保管与销毁工作，严格遵守国家保密法规和单位保密制度</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2025.6</div>
+          <div class="tl-title">工程测量与工程认知实习</div>
+          <ul>
+            <li>针对长沙理工大学图书馆完成现场放样测绘与平面图绘制，熟练掌握水准仪、全站仪等测量仪器</li>
+            <li>参观长沙福元路大桥、猴子石大桥等多个桥梁与建筑项目，了解施工流程与项目管理模式</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title">个人技能</h2>
+    <div class="grid-2">
+      <div class="card skill-group">
+        <h4>语言能力</h4>
+        <div class="skill-bar"><div class="info"><span>英语四级 (CET-4)</span><span>553</span></div><div class="track"><div class="fill" data-width="78" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>英语六级 (CET-6)</span><span>通过</span></div><div class="track"><div class="fill" data-width="65" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>计算机二级</span><span>通过</span></div><div class="track"><div class="fill" data-width="70" style="width:0%"></div></div></div>
+      </div>
+      <div class="card skill-group">
+        <h4>专业技能</h4>
+        <div class="skill-bar"><div class="info"><span>AutoCAD</span><span>精通</span></div><div class="track"><div class="fill" data-width="90" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Revit 建模</span><span>精通</span></div><div class="track"><div class="fill" data-width="85" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>广联达系列软件</span><span>精通</span></div><div class="track"><div class="fill" data-width="88" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>BIM技术</span><span>熟练</span></div><div class="track"><div class="fill" data-width="82" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Python AI应用</span><span>熟练</span></div><div class="track"><div class="fill" data-width="75" style="width:0%"></div></div></div>
+      </div>
+      <div class="card skill-group">
+        <h4>综合技能</h4>
+        <div class="skill-bar"><div class="info"><span>WPS 办公软件</span><span>精通</span></div><div class="track"><div class="fill" data-width="90" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>PhotoShop</span><span>精通</span></div><div class="track"><div class="fill" data-width="82" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>会务摄影</span><span>熟练</span></div><div class="track"><div class="fill" data-width="78" style="width:0%"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>新闻稿撰写</span><span>熟练</span></div><div class="track"><div class="fill" data-width="80" style="width:0%"></div></div></div>
+      </div>
+      <div class="card skill-group">
+        <h4>个人优势</h4>
+        <ul style="margin-left:18px;color:var(--text-secondary);font-size:0.9rem;line-height:2;">
+          <li>父母在东南亚经商二十余年，本人有老挝实地生活经历</li>
+          <li>家庭全力支持海外长期派驻</li>
+          <li>扎实的项目管理基础和出色的组织协调能力</li>
+          <li>工作严谨负责，执行力强，能快速融入国际工程项目团队</li>
+          <li>AI 工程视觉识别相关软著与在申发明专利</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Messages Board -->
+  <section id="messages-section">
+    <h2 class="section-title">留言板</h2>
+    <div class="card">
+      <div class="msg-list" id="msgList">
+        <div class="msg-empty">加载中...</div>
+      </div>
+      <div class="pagination" id="msgPagination"></div>
+      <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:20px;">
+        <h4 style="margin-bottom:12px;">写下留言</h4>
+        <div class="form-group"><input type="text" id="msgName" placeholder="你的名字" maxlength="30"></div>
+        <div class="form-group"><textarea id="msgContent" placeholder="说点什么吧..." maxlength="1000"></textarea></div>
+        <button class="btn" onclick="submitMessage()">发布留言</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact-section">
+    <h2 class="section-title">联系方式 & 联系我</h2>
+    <div class="contact-row">
+      <div class="contact-item"><span class="icon">📞</span><div><strong>电话</strong><br><span style="color:var(--text-secondary);">13298530983</span></div></div>
+      <div class="contact-item"><span class="icon">📧</span><div><strong>邮箱</strong><br><span style="color:var(--text-secondary);">3220939746@qq.com</span></div></div>
+      <div class="contact-item"><span class="icon">📍</span><div><strong>户籍</strong><br><span style="color:var(--text-secondary);">湖南湘潭</span></div></div>
+      <div class="contact-item"><span class="icon">🎂</span><div><strong>出生年月</strong><br><span style="color:var(--text-secondary);">2005.6.25</span></div></div>
+    </div>
+    <div class="card">
+      <h4 style="margin-bottom:16px;">发送消息给我</h4>
+      <div class="form-group"><label>姓名 *</label><input type="text" id="ctName" maxlength="30"></div>
+      <div class="form-group"><label>邮箱 *</label><input type="email" id="ctEmail" maxlength="80"></div>
+      <div class="form-group"><label>内容 *</label><textarea id="ctMessage" maxlength="2000" placeholder="你想说的话..."></textarea></div>
+      <button class="btn" onclick="submitContact()">发送</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 刘文 · 长沙理工大学工程管理 · <a href="/admin">后台管理</a>
+</footer>
+
+<script>
+  // ── Theme ──
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? null : 'dark';
+    if (next) html.setAttribute('data-theme', next); else html.removeAttribute('data-theme');
+    localStorage.setItem('theme', next || 'light');
+  }
+  (function() { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+
+  // ── Smooth scroll ──
+  function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+  // ── Active nav highlight ──
+  const navButtons = document.querySelectorAll('[data-nav]');
+  const allSections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    allSections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
+    navButtons.forEach(b => b.classList.toggle('active', b.textContent.includes(
+      current === 'education' ? '教育' : current === 'campus' ? '校园' :
+      current === 'internship' ? '实习' : current === 'skills' ? '技能' :
+      current === 'messages-section' ? '留言' : current === 'contact-section' ? '联系' : ''
+    )));
+  });
+
+  // ── Skill bars animation ──
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.width + '%'); });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-group').forEach(c => skillObserver.observe(c));
+
+  // ── Counter animation ──
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          const target = parseFloat(el.dataset.count);
+          const isFloat = el.dataset.count.includes('.');
+          const start = performance.now();
+          function update(now) { const p = Math.min((now-start)/1500, 1); const v = target * (1-Math.pow(1-p,3)); el.textContent = isFloat ? v.toFixed(2) : Math.round(v); if (p<1) requestAnimationFrame(update); }
+          requestAnimationFrame(update);
+        });
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-item').forEach(item => counterObserver.observe(item));
+
+  // ── Course cloud ──
+  (function() {
+    const courses = [
+      { name: '大学物理B（上）', score: 100 }, { name: '工程测量实习', score: 95 },
+      { name: '工程风险管理与保险', score: 94 }, { name: '工程项目管理B', score: 93 },
+      { name: '工程经济与可行性分析', score: 93 }, { name: '通用工程英语听说', score: 93 },
+      { name: '管理学基础（工程管理）', score: 92 }, { name: 'BIM技术及应用', score: 91 },
+      { name: 'Python人工智能应用', score: 91 }, { name: '工程项目管理课程设计', score: 91 },
+    ];
+    const cloud = document.getElementById('courseCloud');
+    courses.forEach(c => {
+      const tag = document.createElement('span');
+      tag.className = 'course-tag' + (c.score >= 95 ? ' highlight' : '');
+      tag.textContent = c.name + '（' + c.score + '）';
+      tag.title = '成绩：' + c.score;
+      cloud.appendChild(tag);
+    });
+  })();
+
+  // ── Toast ──
+  function toast(msg, type) {
+    const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2800);
+  }
+
+  // ── Messages CRUD ──
+  let msgPage = 1;
+  function loadMessages(page) {
+    msgPage = page || 1;
+    fetch('/api/messages?page=' + msgPage)
+      .then(r => r.json()).then(data => {
+        const list = document.getElementById('msgList');
+        if (data.messages.length === 0) { list.innerHTML = '<div class="msg-empty">还没有留言，来写第一条吧</div>'; }
+        else {
+          list.innerHTML = data.messages.map(m => '<div class="msg-item"><div class="msg-meta"><span class="msg-name">' + escHtml(m.name) + '</span><span class="msg-time">' + m.created_at + '</span></div><div class="msg-content">' + escHtml(m.content) + '</div></div>').join('');
+        }
+        renderPagination(data);
+      }).catch(() => { document.getElementById('msgList').innerHTML = '<div class="msg-empty">加载失败，请刷新重试</div>'; });
+  }
+  function renderPagination(data) {
+    const pag = document.getElementById('msgPagination');
+    if (data.pages <= 1) { pag.innerHTML = ''; return; }
+    pag.innerHTML = '<button ' + (data.page <= 1 ? 'disabled' : '') + ' onclick="loadMessages(' + (data.page-1) + ')">上一页</button><span class="page-info">' + data.page + ' / ' + data.pages + '</span><button ' + (data.page >= data.pages ? 'disabled' : '') + ' onclick="loadMessages(' + (data.page+1) + ')">下一页</button>';
+  }
+  function submitMessage() {
+    const name = document.getElementById('msgName').value.trim();
+    const content = document.getElementById('msgContent').value.trim();
+    if (!name || !content) { toast('请填写姓名和内容', 'error'); return; }
+    const btn = document.querySelector('#messages-section .btn');
+    btn.disabled = true; btn.textContent = '发布中...';
+    fetch('/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, content }) })
+      .then(r => r.json()).then(data => {
+        btn.disabled = false; btn.textContent = '发布留言';
+        if (data.ok) { document.getElementById('msgName').value = ''; document.getElementById('msgContent').value = ''; loadMessages(1); toast('留言发布成功！', 'success'); }
+        else toast(data.error || '发布失败', 'error');
+      }).catch(() => { btn.disabled = false; btn.textContent = '发布留言'; toast('网络错误', 'error'); });
+  }
+
+  // ── Contact form ──
+  function submitContact() {
+    const name = document.getElementById('ctName').value.trim();
+    const email = document.getElementById('ctEmail').value.trim();
+    const message = document.getElementById('ctMessage').value.trim();
+    if (!name || !email || !message) { toast('请填写所有必填项', 'error'); return; }
+    if (!/^[^\s@]+@[^\s@]+$/.test(email)) { toast('请输入有效的邮箱地址', 'error'); return; }
+    const btn = document.querySelector('#contact-section .btn');
+    btn.disabled = true; btn.textContent = '发送中...';
+    fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, message }) })
+      .then(r => r.json()).then(data => {
+        btn.disabled = false; btn.textContent = '发送';
+        if (data.ok) { document.getElementById('ctName').value = ''; document.getElementById('ctEmail').value = ''; document.getElementById('ctMessage').value = ''; toast('消息已发送，感谢联系！', 'success'); }
+        else toast(data.error || '发送失败', 'error');
+      }).catch(() => { btn.disabled = false; btn.textContent = '发送'; toast('网络错误', 'error'); });
+  }
+
+  // ── Visit tracking ──
+  fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: '/' }) });
+
+  // ── Esc HTML ──
+  function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // ── Init ──
+  loadMessages(1);
+  document.addEventListener('keydown', e => { if (e.key === 't' && e.ctrlKey) { e.preventDefault(); toggleTheme(); } });
+</script>
+</body>
+</html>

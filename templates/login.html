@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理员登录 - 刘文简历后台</title>
+<style>
+  :root { --bg: #f5f7fa; --card: #ffffff; --text: #2c3e50; --text-secondary: #5a6c7d; --primary: #1a73e8; --border: #e0e4e8; --radius-sm: 8px; --shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  [data-theme="dark"] { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --text-secondary: #94a3b8; --primary: #3b82f6; --border: #334155; --shadow: 0 2px 16px rgba(0,0,0,0.3); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); display: flex; min-height: 100vh;
+    align-items: center; justify-content: center;
+  }
+  .login-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 40px; width: 360px; box-shadow: var(--shadow);
+  }
+  h1 { font-size: 1.4rem; text-align: center; margin-bottom: 8px; }
+  .sub { text-align: center; color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 0.9rem; }
+  .form-group input {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: var(--radius-sm); font-size: 0.92rem; background: var(--bg);
+    color: var(--text); outline: none; font-family: inherit;
+  }
+  .form-group input:focus { border-color: var(--primary); }
+  .btn {
+    width: 100%; background: var(--primary); color: #fff; border: none;
+    padding: 11px; border-radius: var(--radius-sm); font-size: 0.95rem;
+    cursor: pointer; font-weight: 500; transition: filter 0.2s;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .error { color: #dc2626; font-size: 0.85rem; text-align: center; margin-bottom: 12px; }
+  .back { text-align: center; margin-top: 16px; }
+  .back a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; }
+  .back a:hover { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="login-card">
+  <h1>后台管理</h1>
+  <p class="sub">刘文 · 简历管理系统</p>
+  <div class="error" id="error" style="display:none;"></div>
+  <div class="form-group"><label>用户名</label><input type="text" id="username" autocomplete="username"></div>
+  <div class="form-group"><label>密码</label><input type="password" id="password" autocomplete="current-password"></div>
+  <button class="btn" onclick="doLogin()">登 录</button>
+  <div class="back"><a href="/">← 返回简历页面</a></div>
+</div>
+<script>
+  function doLogin() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    if (!username || !password) { showError('请输入用户名和密码'); return; }
+    const btn = document.querySelector('.btn');
+    btn.disabled = true; btn.textContent = '登录中...';
+    fetch('/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username,password}) })
+      .then(r => r.json().then(d => ({ok:r.ok, d})))
+      .then(({ok,d}) => {
+        if (ok) { window.location.href = '/admin'; }
+        else { showError(d.error || '登录失败'); btn.disabled = false; btn.textContent = '登 录'; }
+      }).catch(() => { showError('网络错误'); btn.disabled = false; btn.textContent = '登 录'; });
+  }
+  function showError(msg) { const e = document.getElementById('error'); e.textContent = msg; e.style.display = 'block'; }
+  document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台管理 - 刘文简历</title>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #2c3e50; --text-secondary: #5a6c7d;
+    --primary: #1a73e8; --primary-light: #e8f0fe; --border: #e0e4e8;
+    --radius: 14px; --radius-sm: 8px; --shadow: 0 2px 12px rgba(0,0,0,0.05);
+    --green: #16a34a; --red: #dc2626;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --text-secondary: #94a3b8;
+    --primary: #3b82f6; --primary-light: #1e3a5f; --border: #334155;
+    --shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh;
+  }
+
+  /* header */
+  .header {
+    background:var(--card); border-bottom:1px solid var(--border);
+    padding:0 24px; height:56px; display:flex; align-items:center;
+    justify-content:space-between; position:sticky; top:0; z-index:50;
+  }
+  .header h2 { font-size:1.1rem; }
+  .header .right { display:flex; gap:12px; align-items:center; }
+  .header .right a, .header .right button {
+    background:none; border:1px solid var(--border); color:var(--text-secondary);
+    padding:6px 14px; border-radius:var(--radius-sm); cursor:pointer;
+    text-decoration:none; font-size:0.85rem; transition:all 0.2s;
+  }
+  .header .right a:hover, .header .right button:hover { border-color:var(--primary); color:var(--primary); }
+  .header .right .btn-logout { border-color:#fca5a5; color:#dc2626; }
+  .header .right .btn-logout:hover { background:#fef2f2; border-color:#dc2626; }
+
+  /* layout */
+  .layout { display:flex; min-height:calc(100vh - 56px); }
+  .sidebar {
+    width:200px; background:var(--card); border-right:1px solid var(--border);
+    padding:16px 0; flex-shrink:0;
+  }
+  .sidebar button {
+    display:block; width:100%; text-align:left; background:none; border:none;
+    padding:10px 24px; cursor:pointer; font-size:0.9rem; color:var(--text-secondary);
+    transition:all 0.15s; font-family:inherit;
+  }
+  .sidebar button:hover, .sidebar button.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+  .content { flex:1; padding:28px; overflow-x:auto; }
+  .tab { display:none; }
+  .tab.active { display:block; }
+
+  /* cards */
+  .stat-cards { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+  .stat-card {
+    flex:1; min-width:150px; background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+  }
+  .stat-card .num { font-size:2rem; font-weight:800; color:var(--primary); }
+  .stat-card .lbl { color:var(--text-secondary); font-size:0.85rem; margin-top:4px; }
+
+  /* tables */
+  .table-wrap { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); }
+  th { background:var(--bg); font-weight:600; font-size:0.82rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:var(--primary-light); }
+
+  .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+  .badge-visible { background:#dcfce7; color:#166534; }
+  .badge-hidden { background:#fee2e2; color:#991b1b; }
+  .badge-unread { background:#fef3c7; color:#92400e; }
+  .badge-read { background:#e0e7ff; color:#3730a3; }
+
+  .btn-sm {
+    background:var(--bg); border:1px solid var(--border); color:var(--text);
+    padding:4px 10px; border-radius:var(--radius-sm); cursor:pointer;
+    font-size:0.78rem; margin-right:4px; transition:all 0.15s;
+  }
+  .btn-sm:hover { border-color:var(--primary); color:var(--primary); }
+  .btn-sm.danger:hover { border-color:var(--red); color:var(--red); background:#fef2f2; }
+
+  /* pagination */
+  .pagination { display:flex; gap:8px; justify-content:center; padding:16px; align-items:center; }
+  .pagination button {
+    background:var(--card); border:1px solid var(--border); color:var(--text);
+    padding:5px 12px; border-radius:var(--radius-sm); cursor:pointer; font-size:0.85rem;
+  }
+  .pagination button:hover:not(:disabled) { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .pagination button:disabled { opacity:0.4; cursor:not-allowed; }
+
+  /* forms */
+  .form-group { margin-bottom:14px; }
+  .form-group label { display:block; margin-bottom:4px; font-weight:600; font-size:0.88rem; }
+  .form-group input, .form-group textarea {
+    width:100%; padding:9px 12px; border:1px solid var(--border);
+    border-radius:var(--radius-sm); font-size:0.9rem; background:var(--bg);
+    color:var(--text); outline:none; font-family:inherit;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--primary); }
+  .form-group textarea { resize:vertical; min-height:80px; }
+
+  .btn {
+    background:var(--primary); color:#fff; border:none;
+    padding:9px 22px; border-radius:var(--radius-sm); font-size:0.9rem;
+    cursor:pointer; font-weight:500; transition:all 0.2s;
+  }
+  .btn:hover { filter:brightness(1.1); }
+  .btn:disabled { opacity:0.5; cursor:not-allowed; }
+
+  .toast {
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+    padding:10px 24px; border-radius:24px; font-size:0.88rem; z-index:9999;
+    font-weight:500; animation:slideUp 0.35s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateX(-50%) translateY(16px);} }
+  .toast.success { background:#16a34a; color:#fff; }
+  .toast.error { background:#dc2626; color:#fff; }
+
+  /* chart placeholder */
+  .chart-bars { display:flex; align-items:flex-end; gap:8px; height:160px; padding:8px 0; }
+  .chart-bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .chart-bar { width:100%; max-width:48px; background:var(--primary); border-radius:6px 6px 0 0; transition:height 0.6s ease; min-height:4px; }
+  .chart-label { font-size:0.72rem; color:var(--text-secondary); }
+  .chart-value { font-size:0.75rem; font-weight:600; color:var(--primary); }
+
+  @media (max-width:768px) { .layout { flex-direction:column; } .sidebar { width:100%; display:flex; overflow-x:auto; border-right:none; border-bottom:1px solid var(--border); } .sidebar button { white-space:nowrap; flex-shrink:0; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>后台管理</h2>
+  <div class="right">
+    <a href="/">查看简历页面</a>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+    <a href="/admin/logout" class="btn-logout">退出登录</a>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <button class="active" data-tab="dashboard">数据概览</button>
+    <button data-tab="messages">留言管理</button>
+    <button data-tab="contacts">联系表单</button>
+    <button data-tab="config">内容编辑</button>
+    <button data-tab="password">修改密码</button>
+  </div>
+
+  <div class="content">
+    <!-- Dashboard -->
+    <div class="tab active" id="tab-dashboard">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="num">{{ msg_count }}</div><div class="lbl">留言总数</div></div>
+        <div class="stat-card"><div class="num">{{ unread_contacts }}</div><div class="lbl">未读联系</div></div>
+        <div class="stat-card"><div class="num">{{ visits_today }}</div><div class="lbl">今日访问</div></div>
+        <div class="stat-card"><div class="num">{{ visits_total }}</div><div class="lbl">总访问量</div></div>
+      </div>
+      <div class="table-wrap" style="padding:24px;">
+        <h4 style="margin-bottom:16px;">最近 7 天访问趋势</h4>
+        <div class="chart-bars" id="visitChart"></div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="tab" id="tab-messages">
+      <div class="table-wrap">
+        <table><thead><tr><th>ID</th><th>姓名</th><th>内容</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody id="msgTableBody"></tbody></table>
+        <div class="pagination" id="msgPag"></div>
+      </div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="tab" id="tab-contacts">
+      <div class="table-wrap">
+        <table><thead><tr><th>ID</th><th>姓名</th><th>邮箱</th><th>内容</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody id="ctTableBody"></tbody></table>
+        <div class="pagination" id="ctPag"></div>
+      </div>
+    </div>
+
+    <!-- Config -->
+    <div class="tab" id="tab-config">
+      <div class="table-wrap" style="padding:24px;">
+        <h4 style="margin-bottom:18px;">编辑简历内容</h4>
+        <div class="form-group"><label>个人简介 / 自我评价</label><textarea id="cfg-summary" rows="4" placeholder="个人简介内容..."></textarea></div>
+        <div class="form-group"><label>联系电话</label><input type="text" id="cfg-phone" placeholder="13298530983"></div>
+        <div class="form-group"><label>联系邮箱</label><input type="email" id="cfg-email" placeholder="3220939746@qq.com"></div>
+        <div class="form-group"><label>户籍所在地</label><input type="text" id="cfg-location" placeholder="湖南湘潭"></div>
+        <button class="btn" onclick="saveConfig()">保存更改</button>
+        <span id="cfgStatus" style="margin-left:12px;font-size:0.88rem;color:var(--green);"></span>
+      </div>
+    </div>
+
+    <!-- Change Password -->
+    <div class="tab" id="tab-password">
+      <div class="table-wrap" style="padding:24px;max-width:400px;">
+        <h4 style="margin-bottom:18px;">修改管理员密码</h4>
+        <div class="form-group"><label>旧密码</label><input type="password" id="pwd-old"></div>
+        <div class="form-group"><label>新密码</label><input type="password" id="pwd-new" placeholder="至少6位"></div>
+        <div class="form-group"><label>确认新密码</label><input type="password" id="pwd-confirm"></div>
+        <button class="btn" onclick="changePassword()">更新密码</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Theme ──
+  function toggleTheme() {
+    const html = document.documentElement;
+    const next = html.getAttribute('data-theme') === 'dark' ? null : 'dark';
+    if (next) html.setAttribute('data-theme', next); else html.removeAttribute('data-theme');
+    localStorage.setItem('admin-theme', next || 'light');
+  }
+  (function(){ if (localStorage.getItem('admin-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+
+  // ── Tab switching ──
+  document.querySelectorAll('.sidebar button[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'messages') loadMessages(1);
+      if (btn.dataset.tab === 'contacts') loadContacts(1);
+      if (btn.dataset.tab === 'config') loadConfig();
+    });
+  });
+
+  // ── Toast ──
+  function toast(m,t){ const el=document.createElement('div'); el.className='toast '+t; el.textContent=m; document.body.appendChild(el); setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity 0.3s';setTimeout(()=>el.remove(),300);},2500); }
+
+  // ── Visit Chart ──
+  (function(){
+    const data = {{ visits_data | tojson }};
+    const max = Math.max.apply(null, data.map(d=>d.count)) || 1;
+    const chart = document.getElementById('visitChart');
+    chart.innerHTML = data.map(d => {
+      const h = Math.max(4, (d.count / max) * 140);
+      return '<div class="chart-bar-item"><div class="chart-value">'+d.count+'</div><div class="chart-bar" style="height:'+h+'px"></div><div class="chart-label">'+d.date+'</div></div>';
+    }).join('');
+  })();
+
+  // ── Messages Management ──
+  function loadMessages(page) {
+    fetch('/admin/api/messages?page=' + page)
+      .then(r => r.json()).then(data => {
+        document.getElementById('msgTableBody').innerHTML = data.messages.length === 0
+          ? '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);padding:32px;">暂无留言</td></tr>'
+          : data.messages.map(m => '<tr><td>'+m.id+'</td><td><strong>'+escHtml(m.name)+'</strong></td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="'+escHtml(m.content)+'">'+escHtml(m.content)+'</td><td><span class="badge '+(m.is_visible?'badge-visible':'badge-hidden')+'">'+(m.is_visible?'显示':'隐藏')+'</span></td><td>'+m.created_at+'</td><td><button class="btn-sm" onclick="toggleMsg('+m.id+')">'+(m.is_visible?'隐藏':'显示')+'</button><button class="btn-sm danger" onclick="deleteMsg('+m.id+')">删除</button></td></tr>').join('');
+        renderPag('msgPag', data, loadMessages);
+      });
+  }
+  function toggleMsg(id) { fetch('/admin/api/messages/'+id+'/toggle',{method:'POST'}).then(r=>r.json()).then(d=>{if(d.ok)loadMessages(1);}); }
+  function deleteMsg(id) { if(!confirm('确定删除此留言？'))return; fetch('/admin/api/messages/'+id,{method:'DELETE'}).then(r=>r.json()).then(d=>{if(d.ok){toast('已删除','success');loadMessages(1);}}); }
+
+  // ── Contacts Management ──
+  function loadContacts(page) {
+    fetch('/admin/api/contacts?page=' + page)
+      .then(r => r.json()).then(data => {
+        document.getElementById('ctTableBody').innerHTML = data.contacts.length === 0
+          ? '<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:32px;">暂无联系记录</td></tr>'
+          : data.contacts.map(c => '<tr><td>'+c.id+'</td><td><strong>'+escHtml(c.name)+'</strong></td><td>'+escHtml(c.email)+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="'+escHtml(c.message)+'">'+escHtml(c.message)+'</td><td><span class="badge '+(c.is_read?'badge-read':'badge-unread')+'">'+(c.is_read?'已读':'未读')+'</span></td><td>'+c.created_at+'</td><td><button class="btn-sm" onclick="toggleCt('+c.id+')">'+(c.is_read?'标未读':'标已读')+'</button><button class="btn-sm danger" onclick="deleteCt('+c.id+')">删除</button></td></tr>').join('');
+        renderPag('ctPag', data, loadContacts);
+      });
+  }
+  function toggleCt(id) { fetch('/admin/api/contacts/'+id+'/read',{method:'POST'}).then(r=>r.json()).then(d=>{if(d.ok)loadContacts(1);}); }
+  function deleteCt(id) { if(!confirm('确定删除此联系记录？'))return; fetch('/admin/api/contacts/'+id,{method:'DELETE'}).then(r=>r.json()).then(d=>{if(d.ok){toast('已删除','success');loadContacts(1);}}); }
+
+  // ── Config ──
+  function loadConfig() {
+    fetch('/admin/api/config').then(r=>r.json()).then(data => {
+      document.getElementById('cfg-summary').value = data.summary || '';
+      document.getElementById('cfg-phone').value = data.phone || '13298530983';
+      document.getElementById('cfg-email').value = data.email || '3220939746@qq.com';
+      document.getElementById('cfg-location').value = data.location || '湖南湘潭';
+    });
+  }
+  function saveConfig() {
+    const data = {
+      summary: document.getElementById('cfg-summary').value,
+      phone: document.getElementById('cfg-phone').value,
+      email: document.getElementById('cfg-email').value,
+      location: document.getElementById('cfg-location').value,
+    };
+    const btn = document.querySelector('#tab-config .btn');
+    btn.disabled = true; btn.textContent = '保存中...';
+    fetch('/admin/api/config', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+      .then(r => r.json()).then(d => {
+        btn.disabled = false; btn.textContent = '保存更改';
+        if (d.ok) { document.getElementById('cfgStatus').textContent = '保存成功！'; setTimeout(()=>document.getElementById('cfgStatus').textContent='',2000); }
+      });
+  }
+
+  // ── Change Password ──
+  function changePassword() {
+    const old = document.getElementById('pwd-old').value;
+    const nw = document.getElementById('pwd-new').value;
+    const cf = document.getElementById('pwd-confirm').value;
+    if (!old || !nw || !cf) { toast('请填写所有字段', 'error'); return; }
+    if (nw.length < 6) { toast('新密码至少6位', 'error'); return; }
+    if (nw !== cf) { toast('两次新密码不一致', 'error'); return; }
+    const btn = document.querySelector('#tab-password .btn');
+    btn.disabled = true; btn.textContent = '更新中...';
+    fetch('/admin/api/change-password', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({old_password:old,new_password:nw})})
+      .then(r => r.json()).then(d => {
+        btn.disabled = false; btn.textContent = '更新密码';
+        if (d.ok) { toast('密码已更新！', 'success'); document.getElementById('pwd-old').value=''; document.getElementById('pwd-new').value=''; document.getElementById('pwd-confirm').value=''; }
+        else toast(d.error, 'error');
+      });
+  }
+
+  // ── Helpers ──
+  function renderPag(id, data, fn) {
+    const p = document.getElementById(id);
+    if (data.pages <= 1) { p.innerHTML = ''; return; }
+    p.innerHTML = '<button '+(data.page<=1?'disabled':'')+' onclick="'+fn.name+'('+(data.page-1)+')">上一页</button><span style="font-size:0.88rem;color:var(--text-secondary);">'+data.page+' / '+data.pages+'</span><button '+(data.page>=data.pages?'disabled':'')+' onclick="'+fn.name+'('+(data.page+1)+')">下一页</button>';
+  }
+  function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // ── Load initial ──
+  loadMessages(1);
+</script>
+</body>
+</html>
